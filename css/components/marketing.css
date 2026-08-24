@@ -1,0 +1,159 @@
+/* Hero, Card, CardGrid, Stat, Feature, CTA.
+ *
+ * The homepage bands and nothing else. These are the components most likely
+ * to grow a one-off variant for a campaign, so the rule here is stricter than
+ * elsewhere: no gradient, no glow, no shadow past the one on a card, and no
+ * animation that fires on scroll. A marketing page on this site is a
+ * documentation page with a wider measure.
+ */
+
+@layer components {
+  .sz-hero {
+    padding-block: var(--sz-space-16) var(--sz-space-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sz-space-6);
+  }
+
+  .sz-hero-title {
+    font-size: var(--sz-text-5xl);
+    line-height: var(--sz-leading-4xl);
+    letter-spacing: var(--sz-tracking-display);
+    font-weight: var(--sz-weight-bold);
+    margin: 0;
+  }
+
+  .sz-hero-lead {
+    font-size: var(--sz-text-xl);
+    line-height: var(--sz-leading-xl);
+    color: var(--sz-text-muted);
+
+    /* The positioning sentence is one sentence and it has to read as one, so
+     * it gets the same measure as body text rather than running the full
+     * width of the page. */
+    max-inline-size: var(--sz-measure-max);
+    margin: 0;
+  }
+
+  .sz-hero-note {
+    font-size: var(--sz-text-sm);
+    color: var(--sz-text-muted);
+    max-inline-size: var(--sz-measure-max);
+    margin: 0;
+  }
+
+  /* A band is one section of the homepage. The border is the only separator,
+   * because a page of full-width tinted panels is a page where nothing is
+   * emphasised. */
+  .sz-band {
+    padding-block: var(--sz-space-12);
+    border-block-start: 1px solid var(--sz-border);
+  }
+
+  .sz-band > h2 {
+    font-size: var(--sz-text-2xl);
+    line-height: var(--sz-leading-2xl);
+    letter-spacing: var(--sz-tracking-tight);
+    margin-block: 0 var(--sz-space-4);
+  }
+
+  .sz-band > p {
+    color: var(--sz-text-muted);
+    max-inline-size: var(--sz-measure-max);
+    margin-block: 0 var(--sz-space-8);
+  }
+
+  .sz-card-grid {
+    display: grid;
+    gap: var(--sz-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+
+  .sz-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sz-space-2);
+    padding: var(--sz-space-6);
+    border: 1px solid var(--sz-border);
+    border-radius: var(--sz-radius-lg);
+    background: var(--sz-surface);
+    color: var(--sz-text);
+    text-decoration: none;
+    transition:
+      border-color var(--sz-dur-fast) var(--sz-ease),
+      background var(--sz-dur-fast) var(--sz-ease);
+  }
+
+  /* Only a card that is a link responds to hover. A card that is not
+   * clickable and lights up anyway is a card people click. */
+  a.sz-card:hover {
+    border-color: var(--sz-border-strong);
+    background: var(--sz-bg-subtle);
+  }
+
+  .sz-card-title {
+    font-weight: var(--sz-weight-semibold);
+    margin: 0;
+  }
+
+  .sz-card-body {
+    color: var(--sz-text-muted);
+    font-size: var(--sz-text-sm);
+    line-height: var(--sz-leading-sm);
+    margin: 0;
+  }
+
+  /* Pushed to the bottom so a row of cards with bodies of different lengths
+   * still has its calls to action on one line. */
+  .sz-card-cta {
+    margin-block: auto 0;
+    padding-block-start: var(--sz-space-2);
+    font-size: var(--sz-text-sm);
+    font-weight: var(--sz-weight-medium);
+    color: var(--sz-accent);
+  }
+
+  .sz-stat {
+    font-size: var(--sz-text-3xl);
+    line-height: var(--sz-leading-3xl);
+    letter-spacing: var(--sz-tracking-tight);
+    font-weight: var(--sz-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+  }
+
+  /* The unit sits next to the number rather than under it, and it is never
+   * omitted: a bare number on a marketing page is a number without a claim. */
+  .sz-stat-unit {
+    margin-inline-start: var(--sz-space-2);
+    font-size: var(--sz-text-xs);
+    font-weight: var(--sz-weight-normal);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sz-text-faint);
+  }
+
+  .sz-feature {
+    display: grid;
+    gap: var(--sz-space-6);
+    align-items: start;
+    padding-block: var(--sz-space-8);
+  }
+
+  @media (width >= 768px) {
+    .sz-feature {
+      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    }
+  }
+
+  .sz-cta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sz-space-4);
+    align-items: flex-start;
+    padding: var(--sz-space-8);
+    border: 1px solid var(--sz-border);
+    border-radius: var(--sz-radius-lg);
+    background: var(--sz-bg-subtle);
+  }
+}

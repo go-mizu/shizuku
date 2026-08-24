@@ -76,6 +76,7 @@ feedback    CopyPageButton      sz-copy-page
 # unavailable inside documentation pages by construction, so a docs page
 # cannot grow a call to action.
 marketing   Hero                sz-hero
+marketing   Band                sz-band
 marketing   Feature             sz-feature
 marketing   Stat                sz-stat
 marketing   LogoWall            sz-logo-wall
