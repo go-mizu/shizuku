@@ -8,13 +8,21 @@
     "url": "git+https://github.com/go-mizu/shizuku.git"
   },
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": "./css/shizuku.css",
     "./tokens": "./css/tokens.css",
     "./css/*": "./css/*"
   },
-  "files": ["css", "fonts", "components.txt", "README.md", "LICENSE"],
+  "files": [
+    "css",
+    "fonts",
+    "components.txt",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "check": "npm run check:contrast && npm run check:lint && npm run check:registry",
     "check:contrast": "node scripts/contrast.mjs",
@@ -23,7 +31,7 @@
     "preview": "python3 -m http.server 4321 --directory ."
   },
   "devDependencies": {
-    "stylelint": "^16.10.0",
-    "stylelint-config-standard": "^36.0.1"
+    "stylelint": "^17.14.1",
+    "stylelint-config-standard": "^40.0.0"
   }
 }

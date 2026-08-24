@@ -20,10 +20,15 @@
     border: 0;
   }
 
-  /* The inverse: hidden from assistive technology, still painted. For an
-   * icon that sits beside its own label. */
+  /* The inverse of sr-only: painted, but not part of the text. For a glyph
+   * that sits beside its own label, like the icon in a callout.
+   *
+   * Hiding it from assistive technology is aria-hidden="true" in the markup,
+   * which CSS cannot do. This class is the other half: the glyph is excluded
+   * from a selection, so copying a callout copies the words and not the "!".
+   */
   .sz-decorative {
-    speak: none;
+    user-select: none;
   }
 
   .sz-full-bleed {

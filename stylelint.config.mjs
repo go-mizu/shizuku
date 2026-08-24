@@ -73,7 +73,10 @@ export default {
         "declaration-no-important": null,
         // -webkit-text-size-adjust still has no unprefixed form that iOS
         // Safari honours, and without it a rotated phone rescales body text.
-        "property-no-vendor-prefix": [true, { ignoreProperties: ["text-size-adjust"] }],
+        "property-no-vendor-prefix": [
+          true,
+          { ignoreProperties: ["text-size-adjust", "-webkit-text-size-adjust"] },
+        ],
       },
     },
   ],
