@@ -1,0 +1,250 @@
+/* Shizuku tokens.
+ *
+ * This is the only file in the design system that defines a --sz-* value.
+ * Everything else consumes them. A literal colour, spacing, radius, or
+ * duration anywhere in css/components/ is a Stylelint failure.
+ *
+ * The ramps are written in OKLCH so that a step means the same perceived
+ * lightness in every hue. Read the numbers as (lightness, chroma, hue).
+ * Lightness runs 0 to 1, chroma is roughly 0 to 0.4, hue is degrees.
+ */
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* -----------------------------------------------------------------
+     * Ink: the cool neutral ramp. Text, surfaces, borders, hairlines.
+     * Eleven steps, 0 (white) through 1000 (near black).
+     * The slight blue in the hue channel keeps it from fighting the accent.
+     * ----------------------------------------------------------------- */
+    --sz-ink-0: oklch(1 0 0);
+    --sz-ink-100: oklch(0.977 0.003 250);
+    --sz-ink-200: oklch(0.94 0.005 250);
+    --sz-ink-300: oklch(0.9 0.007 250);
+    --sz-ink-400: oklch(0.83 0.009 250);
+    --sz-ink-500: oklch(0.71 0.012 250);
+    --sz-ink-600: oklch(0.58 0.014 250);
+    --sz-ink-700: oklch(0.45 0.015 250);
+    --sz-ink-800: oklch(0.33 0.016 250);
+    --sz-ink-900: oklch(0.24 0.017 250);
+    --sz-ink-1000: oklch(0.17 0.018 250);
+
+    /* -----------------------------------------------------------------
+     * Water: the accent ramp. A deep cyan-blue.
+     * Two anchors are fixed by the specification and everything else is
+     * spaced around them: 600 is #0E7490, 400 is #22D3EE.
+     * ----------------------------------------------------------------- */
+    --sz-water-50: oklch(0.985 0.014 205);
+    --sz-water-100: oklch(0.955 0.03 205);
+    --sz-water-200: oklch(0.905 0.055 208);
+    --sz-water-300: oklch(0.855 0.08 208);
+    --sz-water-400: oklch(0.79 0.115 208);
+    --sz-water-500: oklch(0.655 0.115 213);
+    --sz-water-600: oklch(0.52 0.098 219);
+    --sz-water-700: oklch(0.44 0.085 221);
+    --sz-water-800: oklch(0.375 0.072 224);
+    --sz-water-900: oklch(0.32 0.06 226);
+    --sz-water-950: oklch(0.28 0.048 227);
+
+    /* -----------------------------------------------------------------
+     * Status hues. Used only by callouts, badges, and diagnostics.
+     * Each has a foreground safe on the page background and a fill safe
+     * under that foreground.
+     * ----------------------------------------------------------------- */
+    --sz-green-500: oklch(0.66 0.15 152);
+    --sz-green-700: oklch(0.46 0.12 152);
+    --sz-green-100: oklch(0.95 0.04 152);
+    --sz-green-950: oklch(0.24 0.055 152);
+
+    --sz-amber-500: oklch(0.75 0.15 75);
+    --sz-amber-700: oklch(0.52 0.13 65);
+    --sz-amber-100: oklch(0.96 0.05 85);
+    --sz-amber-950: oklch(0.28 0.06 70);
+
+    --sz-red-500: oklch(0.68 0.19 27);
+    --sz-red-700: oklch(0.5 0.19 27);
+    --sz-red-100: oklch(0.95 0.04 27);
+    --sz-red-950: oklch(0.25 0.07 27);
+
+    /* -----------------------------------------------------------------
+     * Semantic layer. Components use these and nothing above them.
+     * The contrast ratio each pair has to meet is stated in the comment
+     * and checked by scripts/contrast.mjs at build time.
+     * ----------------------------------------------------------------- */
+    --sz-bg: var(--sz-ink-0);
+    --sz-bg-subtle: var(--sz-ink-100);
+    --sz-bg-code: var(--sz-ink-100);
+    --sz-surface: var(--sz-ink-0);
+
+    --sz-text: var(--sz-ink-900); /* >= 7:1 on --sz-bg, AAA */
+    --sz-text-muted: var(--sz-ink-700); /* >= 4.5:1 on --sz-bg, AA */
+    --sz-text-faint: var(--sz-ink-600); /* >= 3:1 on --sz-bg, decorative */
+    --sz-text-inverse: var(--sz-ink-0);
+
+    --sz-border: var(--sz-ink-300);
+    --sz-border-strong: var(--sz-ink-600);
+
+    /* Components reference --sz-accent, never a numbered water step.
+     * A single accent value cannot pass 4.5:1 on both a near-white and a
+     * near-black surface, so this resolves differently per theme. */
+    --sz-accent: var(--sz-water-600);
+    --sz-accent-hover: var(--sz-water-700);
+    --sz-accent-fill: var(--sz-water-50);
+    --sz-accent-contrast: var(--sz-ink-0);
+
+    /* Distinct from the accent on purpose: a keyboard user has to be able
+     * to tell a focused link from a hovered one. */
+    --sz-focus: oklch(0.62 0.19 275);
+    --sz-focus-ring: 2px;
+    --sz-focus-offset: 2px;
+
+    --sz-note-fg: var(--sz-water-700);
+    --sz-note-bg: var(--sz-water-50);
+    --sz-tip-fg: var(--sz-green-700);
+    --sz-tip-bg: var(--sz-green-100);
+    --sz-warn-fg: var(--sz-amber-700);
+    --sz-warn-bg: var(--sz-amber-100);
+    --sz-danger-fg: var(--sz-red-700);
+    --sz-danger-bg: var(--sz-red-100);
+
+    /* -----------------------------------------------------------------
+     * Type. Every face is self-hosted and subset. The fallback is metric
+     * matched in fonts.css so swapping in the real face shifts nothing.
+     * ----------------------------------------------------------------- */
+    --sz-font-sans: "Inter Variable", "Inter Fallback", system-ui, sans-serif;
+    --sz-font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
+
+    --sz-text-xs: 0.75rem;
+    --sz-text-sm: 0.875rem;
+    --sz-text-base: 1rem;
+    --sz-text-lg: 1.125rem;
+    --sz-text-xl: 1.25rem;
+    --sz-text-2xl: 1.5rem;
+    --sz-text-3xl: 1.875rem;
+    --sz-text-4xl: 2.25rem;
+    --sz-text-5xl: 3rem;
+
+    --sz-leading-xs: 1.5;
+    --sz-leading-sm: 1.55;
+    --sz-leading-base: 1.7;
+    --sz-leading-lg: 1.6;
+    --sz-leading-xl: 1.4;
+    --sz-leading-2xl: 1.3;
+    --sz-leading-3xl: 1.2;
+    --sz-leading-4xl: 1.05;
+    --sz-leading-code: 1.6;
+
+    --sz-tracking-tight: -0.011em;
+    --sz-tracking-none: 0;
+    --sz-tracking-display: -0.02em;
+
+    --sz-weight-normal: 400;
+    --sz-weight-medium: 500;
+    --sz-weight-semibold: 600;
+    --sz-weight-bold: 700;
+
+    /* Prose measure. Clamped by the Prose component, not by the page. */
+    --sz-measure: 72ch;
+    --sz-measure-min: 68ch;
+    --sz-measure-max: 76ch;
+
+    /* -----------------------------------------------------------------
+     * Space. A 4px base. Nothing outside this scale, including one-off
+     * nudges, which is the rule that keeps vertical rhythm from drifting.
+     * ----------------------------------------------------------------- */
+    --sz-space-1: 0.25rem; /* 4 */
+    --sz-space-2: 0.5rem; /* 8 */
+    --sz-space-3: 0.75rem; /* 12 */
+    --sz-space-4: 1rem; /* 16 */
+    --sz-space-6: 1.5rem; /* 24 */
+    --sz-space-8: 2rem; /* 32 */
+    --sz-space-12: 3rem; /* 48 */
+    --sz-space-16: 4rem; /* 64 */
+    --sz-space-24: 6rem; /* 96 */
+
+    /* -----------------------------------------------------------------
+     * Radius. Nothing larger than 12px. A documentation site with 24px
+     * corners looks like a landing page wearing a lab coat.
+     * ----------------------------------------------------------------- */
+    --sz-radius-sm: 4px;
+    --sz-radius-md: 8px;
+    --sz-radius-lg: 12px;
+    --sz-radius-full: 9999px;
+
+    /* -----------------------------------------------------------------
+     * Motion. State changes only. Never entrance animation on scroll.
+     * ----------------------------------------------------------------- */
+    --sz-dur-fast: 120ms;
+    --sz-dur-base: 200ms;
+    --sz-dur-slow: 320ms;
+    --sz-ease: cubic-bezier(0.2, 0, 0, 1);
+
+    /* Elevation exists on light only. On dark it is carried by border and
+     * background lightness, because a shadow does not read on a dark page. */
+    --sz-shadow-sm: 0 1px 2px oklch(0.17 0.018 250 / 8%);
+    --sz-shadow-md: 0 4px 16px oklch(0.17 0.018 250 / 12%);
+
+    /* The dimmed page behind an open dialog. Not a shadow, so it stays on
+     * dark, where it has to be heavier to separate two dark surfaces. */
+    --sz-scrim: oklch(0.17 0.018 250 / 45%);
+
+    /* -----------------------------------------------------------------
+     * Layout. Three arrangements: one column below lg, content plus
+     * sidebar at lg, content plus sidebar plus right rail at xl.
+     * ----------------------------------------------------------------- */
+    --sz-sidebar-width: 17rem;
+    --sz-toc-width: 15rem;
+    --sz-header-height: 3.5rem;
+    --sz-page-max: 90rem;
+    --sz-gutter: var(--sz-space-6);
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --sz-bg: var(--sz-ink-1000);
+    --sz-bg-subtle: var(--sz-ink-900);
+    --sz-bg-code: var(--sz-ink-900);
+    --sz-surface: var(--sz-ink-900);
+
+    --sz-text: var(--sz-ink-200);
+    --sz-text-muted: var(--sz-ink-500);
+    --sz-text-faint: var(--sz-ink-600);
+    --sz-text-inverse: var(--sz-ink-1000);
+
+    --sz-border: var(--sz-ink-800);
+    --sz-border-strong: var(--sz-ink-600);
+
+    --sz-accent: var(--sz-water-400);
+    --sz-accent-hover: var(--sz-water-300);
+    --sz-accent-fill: var(--sz-water-950);
+    --sz-accent-contrast: var(--sz-ink-1000);
+
+    --sz-focus: oklch(0.78 0.16 275);
+
+    --sz-note-fg: var(--sz-water-300);
+    --sz-note-bg: var(--sz-water-950);
+    --sz-tip-fg: var(--sz-green-500);
+    --sz-tip-bg: var(--sz-green-950);
+    --sz-warn-fg: var(--sz-amber-500);
+    --sz-warn-bg: var(--sz-amber-950);
+    --sz-danger-fg: var(--sz-red-500);
+    --sz-danger-bg: var(--sz-red-950);
+
+    --sz-shadow-sm: none;
+    --sz-shadow-md: none;
+    --sz-scrim: oklch(0.17 0.018 250 / 70%);
+  }
+
+  /* Reduced motion keeps transitions but shortens them to nothing, so a
+   * state change is still perceptible without being animated. Removing
+   * the transition entirely makes some state changes hard to notice. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --sz-dur-fast: 1ms;
+      --sz-dur-base: 1ms;
+      --sz-dur-slow: 1ms;
+    }
+  }
+}

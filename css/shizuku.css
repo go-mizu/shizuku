@@ -1,0 +1,28 @@
+/* Shizuku. The design system behind go-mizu.dev.
+ *
+ * Import this one file:
+ *
+ *   @import "@go-mizu/shizuku/css/shizuku.css";
+ *
+ * The layer order is declared here, before anything else, so a component
+ * rule always beats a base rule regardless of selector weight and a
+ * consumer's own styles beat both without needing !important. Each file
+ * assigns itself to its layer with its own @layer block.
+ *
+ *   tokens      the --sz-* custom properties and the @font-face rules
+ *   base        bare element defaults
+ *   components  everything carrying an sz- class
+ *   utilities   the few single-purpose helpers that earn their place
+ */
+
+@layer tokens, base, components, utilities;
+
+@import url("./tokens.css");
+@import url("./fonts.css");
+@import url("./base.css");
+@import url("./components/prose.css");
+@import url("./components/code.css");
+@import url("./components/callout.css");
+@import url("./components/reference.css");
+@import url("./components/layout.css");
+@import url("./utilities.css");

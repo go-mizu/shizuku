@@ -1,0 +1,287 @@
+/* AppShell, Header, Sidebar, TableOfContents, Breadcrumb, PrevNext, Footer,
+ * SkipLink, Button, and the search dialog.
+ *
+ * Three arrangements: one column below lg, content plus sidebar at lg,
+ * content plus sidebar plus right rail at xl.
+ */
+
+@layer components {
+  .sz-skip-link {
+    position: absolute;
+    inset-block-start: var(--sz-space-2);
+    inset-inline-start: var(--sz-space-2);
+    z-index: 100;
+    padding: var(--sz-space-2) var(--sz-space-4);
+    background: var(--sz-surface);
+    border: 1px solid var(--sz-border-strong);
+    border-radius: var(--sz-radius-md);
+    transform: translateY(-200%);
+  }
+
+  .sz-skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .sz-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
+    block-size: var(--sz-header-height);
+    display: flex;
+    align-items: center;
+    gap: var(--sz-space-4);
+    padding-inline: var(--sz-gutter);
+    border-block-end: 1px solid var(--sz-border);
+    background: color-mix(in oklch, var(--sz-bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .sz-header-nav {
+    display: flex;
+    gap: var(--sz-space-4);
+    margin-inline-start: var(--sz-space-4);
+  }
+
+  .sz-header-actions {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--sz-space-2);
+  }
+
+  .sz-shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sz-gutter);
+    max-inline-size: var(--sz-page-max);
+    margin-inline: auto;
+    padding-inline: var(--sz-gutter);
+  }
+
+  @media (width >= 1024px) {
+    .sz-shell {
+      grid-template-columns: var(--sz-sidebar-width) minmax(0, 1fr);
+    }
+  }
+
+  @media (width >= 1280px) {
+    .sz-shell {
+      grid-template-columns: var(--sz-sidebar-width) minmax(0, 1fr) var(--sz-toc-width);
+    }
+  }
+
+  .sz-sidebar,
+  .sz-toc {
+    position: sticky;
+    inset-block-start: var(--sz-header-height);
+    max-block-size: calc(100vh - var(--sz-header-height));
+    overflow-y: auto;
+    padding-block: var(--sz-space-6);
+    font-size: var(--sz-text-sm);
+  }
+
+  /* Below lg the sidebar becomes a details element rather than disappearing,
+   * so navigation is reachable without JavaScript. */
+  @media (width < 1024px) {
+    .sz-sidebar,
+    .sz-toc {
+      position: static;
+      max-block-size: none;
+    }
+
+    .sz-toc {
+      display: none;
+    }
+  }
+
+  .sz-sidebar-group + .sz-sidebar-group {
+    margin-block-start: var(--sz-space-6);
+  }
+
+  .sz-sidebar-group-title {
+    font-size: var(--sz-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sz-text-faint);
+    margin-block-end: var(--sz-space-2);
+  }
+
+  .sz-nav-link {
+    display: block;
+    padding: var(--sz-space-1) var(--sz-space-2);
+    border-radius: var(--sz-radius-sm);
+    color: var(--sz-text-muted);
+    text-decoration: none;
+    border-inline-start: 2px solid transparent;
+  }
+
+  .sz-nav-link:hover {
+    color: var(--sz-text);
+    background: var(--sz-bg-subtle);
+  }
+
+  .sz-nav-link[aria-current="page"] {
+    color: var(--sz-accent);
+    border-inline-start-color: var(--sz-accent);
+    font-weight: var(--sz-weight-medium);
+  }
+
+  .sz-main {
+    min-inline-size: 0;
+    padding-block: var(--sz-space-8) var(--sz-space-24);
+  }
+
+  .sz-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sz-space-2);
+    font-size: var(--sz-text-sm);
+    color: var(--sz-text-muted);
+    margin-block-end: var(--sz-space-4);
+  }
+
+  .sz-prev-next {
+    display: grid;
+    gap: var(--sz-space-4);
+    margin-block-start: var(--sz-space-12);
+    padding-block-start: var(--sz-space-6);
+    border-block-start: 1px solid var(--sz-border);
+  }
+
+  @media (width >= 640px) {
+    .sz-prev-next {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .sz-prev-next a {
+    display: block;
+    padding: var(--sz-space-4);
+    border: 1px solid var(--sz-border);
+    border-radius: var(--sz-radius-md);
+    text-decoration: none;
+  }
+
+  .sz-prev-next a:hover {
+    border-color: var(--sz-border-strong);
+  }
+
+  .sz-footer {
+    border-block-start: 1px solid var(--sz-border);
+    padding-block: var(--sz-space-12);
+    color: var(--sz-text-muted);
+    font-size: var(--sz-text-sm);
+  }
+
+  /* Buttons. Primary controls clear 44px on touch. */
+  .sz-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sz-space-2);
+    padding: var(--sz-space-2) var(--sz-space-4);
+    min-block-size: var(--sz-space-8);
+    border-radius: var(--sz-radius-md);
+    border: 1px solid var(--sz-border);
+    background: var(--sz-surface);
+    color: var(--sz-text);
+    font-size: var(--sz-text-sm);
+    font-weight: var(--sz-weight-medium);
+    text-decoration: none;
+    box-shadow: var(--sz-shadow-sm);
+    transition:
+      background var(--sz-dur-fast) var(--sz-ease),
+      border-color var(--sz-dur-fast) var(--sz-ease);
+  }
+
+  .sz-button:hover {
+    background: var(--sz-bg-subtle);
+    border-color: var(--sz-border-strong);
+  }
+
+  .sz-button-primary {
+    background: var(--sz-accent);
+    border-color: var(--sz-accent);
+    color: var(--sz-accent-contrast);
+  }
+
+  .sz-button-primary:hover {
+    background: var(--sz-accent-hover);
+    border-color: var(--sz-accent-hover);
+    color: var(--sz-accent-contrast);
+  }
+
+  @media (pointer: coarse) {
+    .sz-button-primary {
+      min-block-size: 44px;
+    }
+  }
+
+  .sz-button-ghost {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .sz-icon-button {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--sz-space-8);
+    block-size: var(--sz-space-8);
+    border-radius: var(--sz-radius-md);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--sz-text-muted);
+  }
+
+  .sz-icon-button:hover {
+    background: var(--sz-bg-subtle);
+    color: var(--sz-text);
+  }
+
+  /* Search. The trigger degrades to a link when JavaScript is off, and the
+   * dialog is a real modal: focus trapped, Escape closes, focus returns. */
+  .sz-search-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--sz-space-2);
+    min-inline-size: 12rem;
+    padding: var(--sz-space-1) var(--sz-space-3);
+    border: 1px solid var(--sz-border);
+    border-radius: var(--sz-radius-md);
+    background: var(--sz-bg-subtle);
+    color: var(--sz-text-faint);
+    font-size: var(--sz-text-sm);
+    text-decoration: none;
+  }
+
+  .sz-search-trigger:hover {
+    border-color: var(--sz-border-strong);
+  }
+
+  .sz-dialog {
+    border: 1px solid var(--sz-border);
+    border-radius: var(--sz-radius-lg);
+    background: var(--sz-surface);
+    color: var(--sz-text);
+    box-shadow: var(--sz-shadow-md);
+    padding: 0;
+    inline-size: min(38rem, 92vw);
+    max-block-size: 80vh;
+  }
+
+  /* ::backdrop inherits from its originating element in current browsers, so
+   * the token resolves here. In an older one the declaration is simply
+   * dropped and the dialog sits on an undimmed page, which is survivable. */
+  .sz-dialog::backdrop {
+    background: var(--sz-scrim);
+  }
+
+  .sz-version-banner {
+    padding: var(--sz-space-3) var(--sz-gutter);
+    background: var(--sz-warn-bg);
+    color: var(--sz-warn-fg);
+    font-size: var(--sz-text-sm);
+    text-align: center;
+  }
+}

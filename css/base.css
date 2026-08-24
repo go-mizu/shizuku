@@ -1,0 +1,184 @@
+/* Element defaults. Everything here applies to bare HTML, so a page that
+ * uses no component classes at all still looks deliberate. That property
+ * is what makes a markdown-driven site work without the author making
+ * design decisions.
+ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    scroll-behavior: smooth;
+
+    /* Anchored headings land below the sticky header rather than under it. */
+    scroll-padding-top: calc(var(--sz-header-height) + var(--sz-space-4));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--sz-bg);
+    color: var(--sz-text);
+    font-family: var(--sz-font-sans);
+    font-size: var(--sz-text-base);
+    line-height: var(--sz-leading-base);
+    font-weight: var(--sz-weight-normal);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizelegibility;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--sz-text);
+    font-weight: var(--sz-weight-semibold);
+    letter-spacing: var(--sz-tracking-tight);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--sz-text-3xl);
+    line-height: var(--sz-leading-3xl);
+  }
+
+  h2 {
+    font-size: var(--sz-text-2xl);
+    line-height: var(--sz-leading-2xl);
+  }
+
+  h3 {
+    font-size: var(--sz-text-xl);
+    line-height: var(--sz-leading-xl);
+  }
+
+  h4 {
+    font-size: var(--sz-text-base);
+    line-height: var(--sz-leading-lg);
+    letter-spacing: var(--sz-tracking-none);
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--sz-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    transition: color var(--sz-dur-fast) var(--sz-ease);
+  }
+
+  a:hover {
+    color: var(--sz-accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Focus is visible always, is a distinct colour from the accent, and
+   * clears the element so it reads against both the element and the page. */
+  :focus-visible {
+    outline: var(--sz-focus-ring) solid var(--sz-focus);
+    outline-offset: var(--sz-focus-offset);
+    border-radius: var(--sz-radius-sm);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--sz-font-mono);
+    font-size: var(--sz-text-sm);
+    line-height: var(--sz-leading-code);
+  }
+
+  /* A code block is focusable and scrollable by keyboard. Without tabindex
+   * a keyboard user cannot scroll a wide sample at all. */
+  pre {
+    overflow-x: auto;
+    tab-size: 4;
+  }
+
+  pre:focus-visible {
+    outline-offset: 0;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--sz-border);
+    margin-block: var(--sz-space-8);
+  }
+
+  ul,
+  ol {
+    padding-inline-start: var(--sz-space-6);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th {
+    text-align: start;
+    font-weight: var(--sz-weight-semibold);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  /* Every interactive target clears the 24px WCAG 2.2 AA minimum. Anything
+   * primary on touch is bumped to 44px by its own component. */
+  button,
+  [role="button"],
+  a[href] {
+    min-block-size: var(--sz-space-6);
+  }
+
+  ::selection {
+    background: var(--sz-accent-fill);
+    color: var(--sz-text);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}

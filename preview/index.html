@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shizuku preview</title>
+    <meta name="description" content="Every Shizuku token and component on one page, in both themes." />
+
+    <!-- The theme is applied before first paint so there is no flash.
+         This is the only render-blocking script in the whole system. -->
+    <script>
+      (() => {
+        const s = localStorage.getItem("sz-theme");
+        const d = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = s === "light" || s === "dark" ? s : d ? "dark" : "light";
+      })();
+    </script>
+
+    <link rel="stylesheet" href="../css/shizuku.css" />
+  </head>
+
+  <body>
+    <a class="sz-skip-link" href="#main">Skip to content</a>
+
+    <header class="sz-header">
+      <strong>Shizuku</strong>
+      <nav class="sz-header-nav" aria-label="Sections">
+        <a class="sz-nav-link" href="#colour">Colour</a>
+        <a class="sz-nav-link" href="#type">Type</a>
+        <a class="sz-nav-link" href="#components">Components</a>
+      </nav>
+      <div class="sz-header-actions">
+        <a class="sz-search-trigger" href="#main">
+          Search
+          <span class="sz-kbd" style="margin-inline-start: auto">/</span>
+        </a>
+        <button class="sz-icon-button" id="theme" aria-label="Switch theme" title="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="sz-main" id="main" style="max-width: 60rem; margin-inline: auto; padding-inline: 1.5rem">
+      <div class="sz-prose">
+        <h1>Shizuku</h1>
+        <p class="sz-lead">
+          Every token and every component on one page, in both themes, with no build step. Open this
+          file in a browser. If something looks wrong here it is wrong everywhere.
+        </p>
+      </div>
+
+      <h2 id="colour" style="margin-block-start: 3rem">Colour</h2>
+
+      <h3>Ink</h3>
+      <div class="sz-cluster" id="ink"></div>
+
+      <h3 style="margin-block-start: 1.5rem">Water</h3>
+      <div class="sz-cluster" id="water"></div>
+
+      <h3 style="margin-block-start: 1.5rem">Semantic</h3>
+      <div class="sz-cluster" id="semantic"></div>
+
+      <h2 id="type" style="margin-block-start: 3rem">Type</h2>
+      <div class="sz-prose">
+        <p style="font-size: var(--sz-text-3xl); line-height: var(--sz-leading-3xl)">
+          The quick brown fox, 3xl
+        </p>
+        <p style="font-size: var(--sz-text-2xl); line-height: var(--sz-leading-2xl)">
+          The quick brown fox, 2xl
+        </p>
+        <p style="font-size: var(--sz-text-xl); line-height: var(--sz-leading-xl)">
+          The quick brown fox, xl
+        </p>
+        <p style="font-size: var(--sz-text-lg); line-height: var(--sz-leading-lg)">
+          The quick brown fox, lg
+        </p>
+        <p>
+          Base. Documentation is read for hours at a time, so body text is AAA against the page
+          rather than AA, the measure is clamped to roughly 72 characters, and the line height is
+          generous enough to scan.
+        </p>
+        <p class="sz-muted" style="font-size: var(--sz-text-sm)">Small, muted. Captions and metadata.</p>
+        <p class="sz-mono" style="font-size: var(--sz-text-sm)">
+          Mono at 0.875rem. func (c *Cache) Remember[T any](ctx context.Context) (T, error)
+        </p>
+      </div>
+
+      <h2 id="components" style="margin-block-start: 3rem">Components</h2>
+
+      <h3>Callouts</h3>
+      <div class="sz-stack">
+        <div class="sz-callout sz-callout-note">
+          <span class="sz-callout-icon" aria-hidden="true">i</span>
+          <span class="sz-callout-label">Note</span>
+          <div class="sz-callout-body">
+            Every callout carries an icon and a label as well as a colour, because colour is never
+            the only carrier of meaning.
+          </div>
+        </div>
+        <div class="sz-callout sz-callout-tip">
+          <span class="sz-callout-icon" aria-hidden="true">+</span>
+          <span class="sz-callout-label">Tip</span>
+          <div class="sz-callout-body">Two callouts per page is the limit, enforced by the content linter.</div>
+        </div>
+        <div class="sz-callout sz-callout-warn">
+          <span class="sz-callout-icon" aria-hidden="true">!</span>
+          <span class="sz-callout-label">Warning</span>
+          <div class="sz-callout-body">A warning means this will hurt you, not this is interesting.</div>
+        </div>
+        <div class="sz-callout sz-callout-danger">
+          <span class="sz-callout-icon" aria-hidden="true">x</span>
+          <span class="sz-callout-label">Danger</span>
+          <div class="sz-callout-body">Data loss, a security hole, or an irreversible operation.</div>
+        </div>
+      </div>
+
+      <h3 style="margin-block-start: 2rem">Badges</h3>
+      <div class="sz-cluster">
+        <span class="sz-badge sz-badge-stable">stable</span>
+        <span class="sz-badge sz-badge-provisional">provisional</span>
+        <span class="sz-badge sz-badge-experimental">experimental</span>
+        <span class="sz-badge sz-badge-standalone">standalone</span>
+        <span class="sz-badge">since v1.2</span>
+        <span class="sz-kbd">Ctrl</span>
+        <span class="sz-kbd">K</span>
+      </div>
+
+      <h3 style="margin-block-start: 2rem">Buttons</h3>
+      <div class="sz-cluster">
+        <button class="sz-button sz-button-primary">Get started</button>
+        <button class="sz-button">Read the docs</button>
+        <button class="sz-button sz-button-ghost">Cancel</button>
+      </div>
+
+      <h3 style="margin-block-start: 2rem">Signature</h3>
+      <div class="sz-signature">
+        <code>func (c *Cache) Remember[T any](ctx context.Context, key string, ttl time.Duration, fn func(context.Context) (T, error)) (T, error)</code>
+        <span class="sz-signature-meta">
+          <span class="sz-badge sz-badge-stable">stable</span>
+          <span class="sz-badge">v1.0</span>
+        </span>
+      </div>
+
+      <h3 style="margin-block-start: 2rem">Code</h3>
+      <div class="sz-code" data-line-numbers>
+        <div class="sz-code-header">
+          <span class="sz-code-filename">cache.go</span>
+          <span class="sz-badge sz-badge-standalone">standalone</span>
+          <span class="sz-code-actions">
+            <button class="sz-icon-button" aria-label="Copy code">C</button>
+          </span>
+        </div>
+        <pre tabindex="0" aria-label="Go sample, cache.go"><code><span class="line">c := cache.New(memcache.New())</span>
+<span class="line"></span>
+<span class="line highlighted">user, err := c.Remember(ctx, "user:42", time.Minute,</span>
+<span class="line highlighted">    func(ctx context.Context) (*User, error) {</span>
+<span class="line highlighted">        return loadUser(ctx, 42)</span>
+<span class="line highlighted">    })</span>
+<span class="line dimmed">_ = err</span></code></pre>
+      </div>
+
+      <h3 style="margin-block-start: 2rem">Terminal</h3>
+      <div class="sz-terminal">
+        <span class="sz-ansi-dim">$</span> mizu verify
+        <br /><span class="sz-ansi-green">ok</span>  generate   <span class="sz-ansi-dim">0.4s</span>
+        <br /><span class="sz-ansi-green">ok</span>  vet        <span class="sz-ansi-dim">1.1s</span>
+        <br /><span class="sz-ansi-red">FAIL</span> test       <span class="sz-ansi-dim">3.2s</span>
+      </div>
+
+      <h3 style="margin-block-start: 2rem">Diagnostic</h3>
+      <div class="sz-diagnostic" tabindex="0" aria-label="Diagnostic MZ0421">
+<span class="sz-diagnostic-error">error</span>[<span class="sz-diagnostic-code">MZ0421</span>]: relation "Author" was not loaded
+ <span class="sz-diagnostic-gutter">--&gt;</span> internal/blog/handler.go:42:14
+  <span class="sz-diagnostic-gutter">|</span>
+<span class="sz-diagnostic-gutter">42</span> <span class="sz-diagnostic-gutter">|</span>     name := post.Author.Name
+  <span class="sz-diagnostic-gutter">|</span>                  <span class="sz-diagnostic-caret">^^^^^^</span> accessed here
+  <span class="sz-diagnostic-gutter">|</span>
+  <span class="sz-diagnostic-gutter">=</span> <span class="sz-diagnostic-help">help</span>: eager load it at the query that produced this row
+  <span class="sz-diagnostic-gutter">=</span> <span class="sz-diagnostic-help">fix</span>: posts.With(blog.PostAuthor).All(ctx)</div>
+
+      <h3 style="margin-block-start: 2rem">Table</h3>
+      <div class="sz-table-scroll">
+        <table class="sz-table">
+          <caption>Router dispatch, 400 routes, measured against budget</caption>
+          <thead>
+            <tr><th scope="col">Benchmark</th><th scope="col">Budget</th><th scope="col">Measured</th><th scope="col">Allocs</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>router/match</td><td>300 ns</td><td>241 ns</td><td>0</td></tr>
+            <tr><td>cache/mem/hit</td><td>120 ns</td><td>96 ns</td><td>0</td></tr>
+            <tr><td>orm/hydrate/1000</td><td>1.2 ms</td><td>1.4 ms</td><td>2,004</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-block-start: 2rem">Steps</h3>
+      <ol class="sz-steps">
+        <li><strong>Install it.</strong> <code>go get github.com/go-mizu/mizu/cache</code></li>
+        <li><strong>Construct it.</strong> Pass a driver. There is no configuration file to write.</li>
+        <li><strong>Use it.</strong> Every step has an outcome you can check before moving on.</li>
+      </ol>
+    </main>
+
+    <footer class="sz-footer" style="max-width: 60rem; margin-inline: auto; padding-inline: 1.5rem">
+      Shizuku is the design system behind go-mizu.dev. It is not a component library for users.
+    </footer>
+
+    <script>
+      const RAMPS = {
+        ink: ["0", "100", "200", "300", "400", "500", "600", "700", "800", "900", "1000"],
+        water: ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"],
+      };
+      const SEMANTIC = [
+        "bg", "bg-subtle", "bg-code", "surface", "border", "border-strong",
+        "text", "text-muted", "text-faint", "accent", "accent-hover", "focus",
+        "note-fg", "tip-fg", "warn-fg", "danger-fg",
+      ];
+
+      function swatch(token, label) {
+        const el = document.createElement("div");
+        el.style.cssText = "display:flex;flex-direction:column;gap:var(--sz-space-1);align-items:center";
+        const chip = document.createElement("div");
+        chip.style.cssText =
+          "width:var(--sz-space-12);height:var(--sz-space-8);border-radius:var(--sz-radius-sm);" +
+          "border:1px solid var(--sz-border);background:var(--" + token + ")";
+        const name = document.createElement("code");
+        name.style.fontSize = "var(--sz-text-xs)";
+        name.textContent = label;
+        el.append(chip, name);
+        return el;
+      }
+
+      for (const [ramp, steps] of Object.entries(RAMPS)) {
+        const host = document.getElementById(ramp);
+        for (const step of steps) host.append(swatch(`sz-${ramp}-${step}`, step));
+      }
+      const host = document.getElementById("semantic");
+      for (const name of SEMANTIC) host.append(swatch(`sz-${name}`, name));
+
+      document.getElementById("theme").addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("sz-theme", next);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+/* Callout, Badge, Kbd, Steps.
+ *
+ * Callouts are rationed to two per page by the content linter, not by this
+ * file. Every one carries an icon and a label as well as a colour.
+ */
+
+@layer components {
+  .sz-callout {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--sz-space-3);
+    padding: var(--sz-space-4);
+    border-radius: var(--sz-radius-md);
+    border-inline-start: 3px solid var(--sz-callout-fg);
+    background: var(--sz-callout-bg);
+  }
+
+  .sz-callout-note {
+    --sz-callout-fg: var(--sz-note-fg);
+    --sz-callout-bg: var(--sz-note-bg);
+  }
+
+  .sz-callout-tip {
+    --sz-callout-fg: var(--sz-tip-fg);
+    --sz-callout-bg: var(--sz-tip-bg);
+  }
+
+  .sz-callout-warn {
+    --sz-callout-fg: var(--sz-warn-fg);
+    --sz-callout-bg: var(--sz-warn-bg);
+  }
+
+  .sz-callout-danger {
+    --sz-callout-fg: var(--sz-danger-fg);
+    --sz-callout-bg: var(--sz-danger-bg);
+  }
+
+  .sz-callout-icon {
+    color: var(--sz-callout-fg);
+    margin-block-start: 0.15em;
+  }
+
+  .sz-callout-label {
+    grid-column: 2;
+    font-weight: var(--sz-weight-semibold);
+    color: var(--sz-callout-fg);
+    font-size: var(--sz-text-sm);
+  }
+
+  .sz-callout-body {
+    grid-column: 2;
+  }
+
+  .sz-callout-body > * + * {
+    margin-block-start: var(--sz-space-3);
+  }
+
+  .sz-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sz-space-1);
+    padding: 0 var(--sz-space-2);
+    border-radius: var(--sz-radius-full);
+    border: 1px solid var(--sz-border);
+    background: var(--sz-bg-subtle);
+    color: var(--sz-text-muted);
+    font-size: var(--sz-text-xs);
+    line-height: var(--sz-leading-xs);
+    white-space: nowrap;
+  }
+
+  /* Tier badges say the tier in words. A reader who cannot distinguish the
+   * colours still gets the whole message. */
+  .sz-badge-stable {
+    color: var(--sz-tip-fg);
+    background: var(--sz-tip-bg);
+    border-color: transparent;
+  }
+
+  .sz-badge-provisional {
+    color: var(--sz-warn-fg);
+    background: var(--sz-warn-bg);
+    border-color: transparent;
+  }
+
+  .sz-badge-experimental {
+    color: var(--sz-danger-fg);
+    background: var(--sz-danger-bg);
+    border-color: transparent;
+  }
+
+  .sz-badge-standalone {
+    color: var(--sz-note-fg);
+    background: var(--sz-note-bg);
+    border-color: transparent;
+  }
+
+  .sz-kbd {
+    display: inline-block;
+    padding: 0.1em 0.4em;
+    border: 1px solid var(--sz-border-strong);
+    border-block-end-width: 2px;
+    border-radius: var(--sz-radius-sm);
+    background: var(--sz-bg-subtle);
+    font-family: var(--sz-font-mono);
+    font-size: var(--sz-text-xs);
+  }
+
+  .sz-steps {
+    counter-reset: sz-step;
+    list-style: none;
+    padding: 0;
+  }
+
+  .sz-steps > li {
+    counter-increment: sz-step;
+    position: relative;
+    padding-inline-start: var(--sz-space-8);
+    padding-block-end: var(--sz-space-6);
+    border-inline-start: 1px solid var(--sz-border);
+    margin-inline-start: var(--sz-space-3);
+  }
+
+  .sz-steps > li:last-child {
+    border-inline-start-color: transparent;
+    padding-block-end: 0;
+  }
+
+  .sz-steps > li::before {
+    content: counter(sz-step);
+    position: absolute;
+    inset-inline-start: calc(var(--sz-space-3) * -1);
+    inset-block-start: 0;
+    inline-size: var(--sz-space-6);
+    block-size: var(--sz-space-6);
+    display: grid;
+    place-items: center;
+    border-radius: var(--sz-radius-full);
+    background: var(--sz-accent);
+    color: var(--sz-accent-contrast);
+    font-size: var(--sz-text-xs);
+    font-weight: var(--sz-weight-semibold);
+  }
+}

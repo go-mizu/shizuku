@@ -1,0 +1,29 @@
+{
+  "name": "@go-mizu/shizuku",
+  "version": "0.1.0",
+  "description": "Shizuku: the design system behind go-mizu.dev. Plain CSS, design tokens, no build step.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/go-mizu/shizuku.git"
+  },
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": "./css/shizuku.css",
+    "./tokens": "./css/tokens.css",
+    "./css/*": "./css/*"
+  },
+  "files": ["css", "fonts", "components.txt", "README.md", "LICENSE"],
+  "scripts": {
+    "check": "npm run check:contrast && npm run check:lint && npm run check:registry",
+    "check:contrast": "node scripts/contrast.mjs",
+    "check:lint": "stylelint \"css/**/*.css\"",
+    "check:registry": "node scripts/registry.mjs",
+    "preview": "python3 -m http.server 4321 --directory ."
+  },
+  "devDependencies": {
+    "stylelint": "^16.10.0",
+    "stylelint-config-standard": "^36.0.1"
+  }
+}

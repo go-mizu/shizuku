@@ -1,0 +1,85 @@
+/* Prose: the typography wrapper.
+ *
+ * Line length is capped here rather than on the page, so a full-bleed code
+ * block or a wide table can escape the measure while the text does not.
+ */
+
+@layer components {
+  .sz-prose {
+    max-inline-size: var(--sz-measure);
+    font-size: var(--sz-text-base);
+    line-height: var(--sz-leading-base);
+  }
+
+  .sz-prose > * + * {
+    margin-block-start: var(--sz-space-4);
+  }
+
+  .sz-prose > h2 {
+    margin-block-start: var(--sz-space-12);
+    padding-block-start: var(--sz-space-2);
+  }
+
+  .sz-prose > h3 {
+    margin-block-start: var(--sz-space-8);
+  }
+
+  .sz-prose > h4 {
+    margin-block-start: var(--sz-space-6);
+  }
+
+  .sz-prose > h2 + *,
+  .sz-prose > h3 + *,
+  .sz-prose > h4 + * {
+    margin-block-start: var(--sz-space-3);
+  }
+
+  .sz-prose .sz-lead {
+    font-size: var(--sz-text-lg);
+    line-height: var(--sz-leading-lg);
+    color: var(--sz-text-muted);
+  }
+
+  /* Code blocks, tables, and figures are allowed past the measure, because
+   * an 80-column sample inside a 72-character column wraps badly. */
+  .sz-prose > pre,
+  .sz-prose > .sz-code,
+  .sz-prose > .sz-table-scroll,
+  .sz-prose > figure {
+    max-inline-size: min(100%, calc(var(--sz-measure) + var(--sz-space-16)));
+  }
+
+  .sz-prose :not(pre) > code {
+    background: var(--sz-bg-subtle);
+    border: 1px solid var(--sz-border);
+    border-radius: var(--sz-radius-sm);
+    padding: 0.1em 0.3em;
+    font-size: 0.9em;
+    white-space: nowrap;
+  }
+
+  .sz-prose blockquote {
+    border-inline-start: 3px solid var(--sz-border-strong);
+    padding-inline-start: var(--sz-space-4);
+    color: var(--sz-text-muted);
+  }
+
+  .sz-prose li + li {
+    margin-block-start: var(--sz-space-2);
+  }
+
+  /* Heading anchor. Visible on hover and on keyboard focus, never a
+   * hover-only affordance, because a keyboard user needs it too. */
+  .sz-heading-anchor {
+    margin-inline-start: var(--sz-space-2);
+    color: var(--sz-text-faint);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity var(--sz-dur-fast) var(--sz-ease);
+  }
+
+  :is(h2, h3, h4):hover > .sz-heading-anchor,
+  .sz-heading-anchor:focus-visible {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,165 @@
+/* SignatureBlock, SymbolCard, ParamTable, PackageHeader, Diagnostic, Table.
+ *
+ * These are the components that make a Go documentation site different from
+ * a generic one. The Diagnostic in particular cannot be a code block: its
+ * caret alignment depends on monospace advance width and breaks under any
+ * wrapping, so it scrolls instead.
+ */
+
+@layer components {
+  .sz-signature {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sz-space-2);
+    padding: var(--sz-space-3) var(--sz-space-4);
+    border: 1px solid var(--sz-border);
+    border-radius: var(--sz-radius-md);
+    background: var(--sz-bg-subtle);
+    font-family: var(--sz-font-mono);
+    font-size: var(--sz-text-sm);
+  }
+
+  .sz-signature code {
+    /* Multi-line signatures wrap at parameter boundaries, which the
+     * generator decides. CSS must not re-wrap them mid-type. */
+    white-space: pre;
+    overflow-x: auto;
+    flex: 1 1 auto;
+  }
+
+  .sz-signature-meta {
+    display: flex;
+    gap: var(--sz-space-2);
+    margin-inline-start: auto;
+  }
+
+  .sz-symbol-card {
+    border-block-start: 1px solid var(--sz-border);
+    padding-block: var(--sz-space-6);
+    scroll-margin-block-start: calc(var(--sz-header-height) + var(--sz-space-4));
+  }
+
+  .sz-symbol-card > h3 {
+    font-family: var(--sz-font-mono);
+    font-size: var(--sz-text-lg);
+  }
+
+  .sz-package-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sz-space-3);
+    padding-block-end: var(--sz-space-4);
+    border-block-end: 1px solid var(--sz-border);
+  }
+
+  .sz-import-path {
+    font-family: var(--sz-font-mono);
+    font-size: var(--sz-text-sm);
+    color: var(--sz-text-muted);
+  }
+
+  .sz-param-table th {
+    font-size: var(--sz-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sz-text-faint);
+  }
+
+  /* Diagnostic. Renders the CLI's rustc-shaped output with the caret
+   * alignment intact. Horizontal scroll below sm, never wrapping. */
+  .sz-diagnostic {
+    font-family: var(--sz-font-mono);
+    font-size: var(--sz-text-sm);
+    line-height: var(--sz-leading-code);
+    white-space: pre;
+    overflow-x: auto;
+    padding: var(--sz-space-4);
+    border: 1px solid var(--sz-border);
+    border-radius: var(--sz-radius-lg);
+    background: var(--sz-bg-code);
+  }
+
+  .sz-diagnostic-error {
+    color: var(--sz-danger-fg);
+    font-weight: var(--sz-weight-bold);
+  }
+
+  .sz-diagnostic-warning {
+    color: var(--sz-warn-fg);
+    font-weight: var(--sz-weight-bold);
+  }
+
+  .sz-diagnostic-code {
+    color: var(--sz-danger-fg);
+    text-decoration: underline;
+  }
+
+  .sz-diagnostic-caret {
+    color: var(--sz-danger-fg);
+  }
+
+  .sz-diagnostic-gutter {
+    color: var(--sz-text-faint);
+  }
+
+  .sz-diagnostic-help {
+    color: var(--sz-tip-fg);
+  }
+
+  /* Tables. Real headers, a caption, and a labelled scroll container so a
+   * wide table scrolls rather than shrinking the type. */
+  .sz-table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--sz-border);
+    border-radius: var(--sz-radius-md);
+  }
+
+  .sz-table {
+    font-size: var(--sz-text-sm);
+  }
+
+  .sz-table caption {
+    text-align: start;
+    padding: var(--sz-space-2) var(--sz-space-3);
+    color: var(--sz-text-muted);
+    font-size: var(--sz-text-xs);
+  }
+
+  .sz-table th,
+  .sz-table td {
+    padding: var(--sz-space-2) var(--sz-space-3);
+    border-block-end: 1px solid var(--sz-border);
+    vertical-align: top;
+  }
+
+  .sz-table thead th {
+    background: var(--sz-bg-subtle);
+    white-space: nowrap;
+  }
+
+  .sz-table tbody tr:last-child td {
+    border-block-end: none;
+  }
+
+  /* BudgetBar. A measured value against its budget, from bench.json.
+   * Over budget is stated in text as well as in colour. */
+  .sz-budget-bar {
+    position: relative;
+    block-size: var(--sz-space-2);
+    border-radius: var(--sz-radius-full);
+    background: var(--sz-bg-subtle);
+    overflow: hidden;
+  }
+
+  .sz-budget-fill {
+    block-size: 100%;
+    background: var(--sz-tip-fg);
+    transition: inline-size var(--sz-dur-base) var(--sz-ease);
+  }
+
+  .sz-budget-bar[data-over="true"] .sz-budget-fill {
+    background: var(--sz-danger-fg);
+  }
+}

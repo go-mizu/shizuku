@@ -1,0 +1,94 @@
+# The component registry.
+#
+# Every class in css/components/ has to belong to a component on this list.
+# Adding a component means adding a line here first, and a line here needs a
+# design review. This is the mechanism that stops the system growing a
+# second card, a third badge, and a fourth way to render a link.
+#
+# Format:  Group  Component  class-prefix
+# Lines starting with # are comments. Blank lines are ignored.
+# The prefix is matched against the start of a class name, so the Callout
+# entry covers sz-callout, sz-callout-note, and sz-callout-body.
+
+layout      AppShell            sz-shell
+layout      Sidebar             sz-sidebar
+layout      TableOfContents     sz-toc
+layout      Breadcrumb          sz-breadcrumb
+layout      PrevNext            sz-prev-next
+layout      Footer              sz-footer
+layout      Main                sz-main
+
+navigation  Header              sz-header
+navigation  NavLink             sz-nav-link
+navigation  VersionSwitcher     sz-version
+navigation  ThemeToggle         sz-theme
+navigation  SearchTrigger       sz-search-trigger
+navigation  SearchDialog        sz-dialog
+navigation  SkipLink            sz-skip-link
+navigation  Button              sz-button
+navigation  IconButton          sz-icon-button
+
+content     Prose               sz-prose
+content     Lead                sz-lead
+content     Heading             sz-heading
+content     Callout             sz-callout
+content     Steps               sz-steps
+content     Card                sz-card
+content     CardGrid            sz-card-grid
+content     Table               sz-table
+content     Figure              sz-figure
+content     Badge               sz-badge
+content     Kbd                 sz-kbd
+content     Details             sz-details
+content     Footnote            sz-footnote
+content     Anchor              sz-anchor
+
+code        CodeBlock           sz-code
+code        CodeTabs            sz-tabs
+code        Tab                 sz-tab
+code        Terminal            sz-terminal
+code        AnsiSpan            sz-ansi
+code        Diagnostic          sz-diagnostic
+code        Diff                sz-diff
+code        FileTree            sz-file-tree
+code        InlineSymbol        sz-symbol
+
+reference   SignatureBlock      sz-signature
+reference   SymbolCard          sz-symbol-card
+reference   TierBadge           sz-badge-stable
+reference   SinceBadge          sz-badge-since
+reference   ParamTable          sz-param-table
+reference   PackageHeader       sz-package-header
+reference   ImportPath          sz-import-path
+reference   ApiIndexTable       sz-api-index
+
+data        BenchTable          sz-bench-table
+data        BenchChart          sz-bench-chart
+data        BudgetBar           sz-budget
+data        CompareTable        sz-compare-table
+
+feedback    PageFeedback        sz-feedback
+feedback    EditLink            sz-edit-link
+feedback    ReportErrorLink     sz-report-link
+feedback    CopyPageButton      sz-copy-page
+
+# Marketing components may use display type and full-bleed layout. They are
+# unavailable inside documentation pages by construction, so a docs page
+# cannot grow a call to action.
+marketing   Hero                sz-hero
+marketing   Feature             sz-feature
+marketing   Stat                sz-stat
+marketing   LogoWall            sz-logo-wall
+marketing   Testimonial         sz-testimonial
+marketing   CTA                 sz-cta
+
+# Utilities live in css/utilities.css and are exempt from the component
+# rule, but the list is closed for the same reason.
+utility     ScreenReaderOnly    sz-sr-only
+utility     Decorative          sz-decorative
+utility     FullBleed           sz-full-bleed
+utility     Stack               sz-stack
+utility     Cluster             sz-cluster
+utility     Muted               sz-muted
+utility     Mono                sz-mono
+utility     ThemePending        sz-theme-pending

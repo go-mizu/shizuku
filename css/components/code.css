@@ -1,0 +1,205 @@
+/* CodeBlock, CodeTabs, Terminal, and the Shiki theme bridge.
+ *
+ * Most of the time spent on this site is spent looking at one of these, so
+ * they get more attention than anything else in the system.
+ *
+ * Two Shiki themes are compiled into the same HTML. Shiki writes both a
+ * colour and a --shiki-dark custom property onto every token; the rule at
+ * the bottom of this file picks the dark one when the theme is dark. That
+ * means switching themes costs nothing at runtime and works with
+ * JavaScript disabled once the theme attribute is set.
+ */
+
+@layer components {
+  .sz-code {
+    background: var(--sz-bg-code);
+    border: 1px solid var(--sz-border);
+    border-radius: var(--sz-radius-lg);
+    overflow: hidden;
+
+    /* Container queries, so a code block inside a narrow tab behaves the
+     * same as a code block on a narrow screen. */
+    container-type: inline-size;
+  }
+
+  .sz-code-header {
+    display: flex;
+    align-items: center;
+    gap: var(--sz-space-3);
+    padding: var(--sz-space-2) var(--sz-space-4);
+    border-block-end: 1px solid var(--sz-border);
+    background: var(--sz-bg-subtle);
+    font-size: var(--sz-text-xs);
+    color: var(--sz-text-muted);
+  }
+
+  .sz-code-filename {
+    font-family: var(--sz-font-mono);
+    color: var(--sz-text-muted);
+  }
+
+  .sz-code-actions {
+    margin-inline-start: auto;
+    display: flex;
+    gap: var(--sz-space-1);
+  }
+
+  .sz-code pre {
+    margin: 0;
+    padding: var(--sz-space-4);
+    background: transparent;
+  }
+
+  .sz-code code {
+    display: block;
+  }
+
+  .sz-code .line {
+    display: inline-block;
+    inline-size: 100%;
+    padding-inline: var(--sz-space-1);
+  }
+
+  /* Highlight and dim come from the extraction directives on the Go source
+   * region, not from anything written in markdown. */
+  .sz-code .line.highlighted {
+    background: var(--sz-accent-fill);
+    box-shadow: inset 2px 0 0 var(--sz-accent);
+  }
+
+  .sz-code .line.dimmed {
+    opacity: 0.5;
+  }
+
+  /* Diff lines carry a + or a - as well as a colour, because colour is
+   * never the only carrier of meaning. */
+  .sz-code .line.added::before {
+    content: "+";
+    color: var(--sz-tip-fg);
+    margin-inline-end: var(--sz-space-2);
+  }
+
+  .sz-code .line.removed::before {
+    content: "-";
+    color: var(--sz-danger-fg);
+    margin-inline-end: var(--sz-space-2);
+  }
+
+  .sz-code .line.added {
+    background: var(--sz-tip-bg);
+  }
+
+  .sz-code .line.removed {
+    background: var(--sz-danger-bg);
+  }
+
+  /* Line numbers are on above eight lines and are never copied, which is
+   * why they are generated content rather than text. */
+  .sz-code[data-line-numbers] code {
+    counter-reset: sz-line;
+  }
+
+  .sz-code[data-line-numbers] .line::before {
+    counter-increment: sz-line;
+    content: counter(sz-line);
+    display: inline-block;
+    inline-size: var(--sz-space-8);
+    margin-inline-end: var(--sz-space-4);
+    text-align: end;
+    color: var(--sz-text-faint);
+    user-select: none;
+  }
+
+  /* Symbol links inside a sample. Underlined on hover only: underlining
+   * every identifier makes code unreadable. */
+  .sz-code a.sz-symbol {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .sz-code a.sz-symbol:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--sz-accent);
+    text-underline-offset: 0.25em;
+  }
+
+  /* Folded regions collapse with a count rather than an ellipsis, so the
+   * reader knows how much is hidden before deciding to expand. */
+  .sz-code-fold summary {
+    cursor: pointer;
+    padding: var(--sz-space-1) var(--sz-space-4);
+    color: var(--sz-text-faint);
+    font-size: var(--sz-text-xs);
+  }
+
+  /* Terminal blocks are visually distinct from code blocks and carry no
+   * copyable prompt, so a copy gets the command and nothing else. */
+  .sz-terminal {
+    background: var(--sz-ink-1000);
+    color: var(--sz-ink-200);
+    border-radius: var(--sz-radius-lg);
+    padding: var(--sz-space-4);
+    font-family: var(--sz-font-mono);
+    font-size: var(--sz-text-sm);
+    line-height: var(--sz-leading-code);
+    overflow-x: auto;
+  }
+
+  .sz-terminal .sz-ansi-red {
+    color: var(--sz-red-500);
+  }
+
+  .sz-terminal .sz-ansi-green {
+    color: var(--sz-green-500);
+  }
+
+  .sz-terminal .sz-ansi-yellow {
+    color: var(--sz-amber-500);
+  }
+
+  .sz-terminal .sz-ansi-cyan {
+    color: var(--sz-water-400);
+  }
+
+  .sz-terminal .sz-ansi-dim {
+    color: var(--sz-ink-500);
+  }
+
+  .sz-terminal .sz-ansi-bold {
+    font-weight: var(--sz-weight-bold);
+  }
+
+  /* Tabs. Every tab body is in the HTML, so in-page search and the site
+   * search both find content in an inactive tab. */
+  .sz-tabs-list {
+    display: flex;
+    gap: var(--sz-space-1);
+    border-block-end: 1px solid var(--sz-border);
+    overflow-x: auto;
+  }
+
+  .sz-tab {
+    padding: var(--sz-space-2) var(--sz-space-3);
+    border: none;
+    background: none;
+    color: var(--sz-text-muted);
+    font-size: var(--sz-text-sm);
+    border-block-end: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  .sz-tab[aria-selected="true"] {
+    color: var(--sz-accent);
+    border-block-end-color: var(--sz-accent);
+  }
+
+  /* The Shiki dual-theme bridge. */
+  [data-theme="dark"] .sz-code .shiki,
+  [data-theme="dark"] .sz-code .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}

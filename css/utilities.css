@@ -1,0 +1,58 @@
+/* Utilities.
+ *
+ * The list is short on purpose. Shizuku is not a utility framework, and
+ * every helper added here is one a component should probably have owned.
+ * Adding to this file needs the same review as adding a component.
+ */
+
+@layer utilities {
+  /* Visually hidden but announced. The standard clip pattern, not
+   * display:none, which removes it from the accessibility tree too. */
+  .sz-sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* The inverse: hidden from assistive technology, still painted. For an
+   * icon that sits beside its own label. */
+  .sz-decorative {
+    speak: none;
+  }
+
+  .sz-full-bleed {
+    max-inline-size: none;
+    inline-size: 100%;
+  }
+
+  .sz-stack > * + * {
+    margin-block-start: var(--sz-stack-gap, var(--sz-space-4));
+  }
+
+  .sz-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sz-cluster-gap, var(--sz-space-2));
+    align-items: center;
+  }
+
+  .sz-muted {
+    color: var(--sz-text-muted);
+  }
+
+  .sz-mono {
+    font-family: var(--sz-font-mono);
+  }
+
+  /* Hides an element until the theme script has run, which is how the
+   * theme toggle avoids showing the wrong state for one frame. */
+  .sz-theme-pending {
+    visibility: hidden;
+  }
+}
