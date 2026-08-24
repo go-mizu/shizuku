@@ -1,0 +1,42 @@
+name: Bug
+description: A component or token that renders differently from what its page says
+labels: ["type/bug", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The system is plain CSS with no build step, so the shortest useful
+        report is usually the markup that shows the problem.
+
+  - type: input
+    id: component
+    attributes:
+      label: Which component or token
+      description: The class name or the custom property.
+      placeholder: .sz-card__body, or --sz-color-fg-muted
+    validations:
+      required: true
+
+  - type: textarea
+    id: markup
+    attributes:
+      label: The markup
+      description: The smallest markup that shows it. A link to preview/index.html with the case added is even better.
+      render: html
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What it does, and what it should do
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, colour scheme, and width
+      placeholder: Firefox 145, dark, 390px
+    validations:
+      required: true

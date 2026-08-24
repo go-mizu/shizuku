@@ -1,0 +1,121 @@
+# The label set for go-mizu/shizuku, and the only place it is defined.
+#
+# The tool that reads this file lives in go-mizu/mizu, at tools/milestonebot.
+# There is one copy of it for three repositories, and the workflows here check
+# it out rather than vendoring a second version that would drift.
+#
+# A design system has fewer moving parts than a site or a toolkit, so this set
+# is deliberately smaller. Colour carries the group.
+
+groups:
+  # What kind of change this is, applied from the conventional-commit prefix in
+  # the pull request title.
+  - prefix: type
+    color: "1d76db"
+    labels:
+      - name: type/feature
+        description: A new component, token, or variant
+      - name: type/bug
+        description: Rendering that contradicts the documentation or the tests
+      - name: type/docs
+        description: The component pages and the usage notes
+      - name: type/perf
+        description: Bytes shipped, layout cost, or font loading
+      - name: type/refactor
+        description: Same rendering, different shape
+      - name: type/test
+        description: Stylelint rules, contrast checks, and visual regression
+      - name: type/build
+        description: Build, CI, release, and dependencies
+      - name: type/security
+        description: A dependency advisory or a content-security-policy change
+
+  # Which part of the system. More than one is allowed.
+  - prefix: area
+    color: "5319e7"
+    labels:
+      - name: area/tokens
+        description: Colour, type scale, spacing, radius, and the font files
+      - name: area/components
+        description: The component CSS and its markup contract
+      - name: area/preview
+        description: The preview application the components are developed against
+      - name: area/docs
+        description: The usage pages that ship with the system
+      - name: area/build
+        description: Scripts, configuration, and the dependency set
+      - name: area/ci
+        description: Workflows, runners, and the release pipeline
+      - name: area/a11y
+        description: Contrast, focus, motion, and keyboard behaviour
+
+  # The milestone this belongs to. Shizuku exists to serve the site, so its
+  # work is tracked on the site checklist in go-mizu/mizu.
+  - prefix: milestone
+    color: "0e8a16"
+    labels:
+      - name: milestone/site
+        description: An item on the site checklist, tracked in go-mizu/mizu
+
+  # Where it is. At most one, and the absence of all of them means nobody has
+  # looked at it yet.
+  - prefix: status
+    color: "fbca04"
+    labels:
+      - name: status/needs-triage
+        description: Nobody has read it properly yet
+      - name: status/needs-design
+        description: Agreed as a problem, no agreed shape for the answer
+      - name: status/ready
+        description: Shape agreed, unclaimed, safe to start
+      - name: status/in-progress
+        description: Somebody is working on it
+      - name: status/blocked
+        description: Waiting on something named in the thread
+      - name: status/needs-info
+        description: Waiting on the reporter, and closed after 30 days of silence
+
+  # Reviewer load, not effort. Applied from the diff and corrected by whoever
+  # reviews it.
+  - prefix: size
+    color: "d4c5f9"
+    labels:
+      - name: size/xs
+        description: Under 20 lines, reviewable in one sitting with no context
+      - name: size/s
+        description: Under 100 lines
+      - name: size/m
+        description: Under 400 lines
+      - name: size/l
+        description: Under 1000 lines, and probably wants splitting
+      - name: size/xl
+        description: Over 1000 lines, and needs a reason in the description
+
+  # Everything that is not part of a group.
+  - prefix: ""
+    color: "ededed"
+    labels:
+      - name: breaking
+        color: "b60205"
+        description: Changes a class name, a token name, or a markup contract
+      - name: dx
+        color: "006b75"
+        description: Makes the system easier to hold
+      - name: good first issue
+        color: "7057ff"
+        description: Small, well-specified, and does not need context from elsewhere
+      - name: help wanted
+        color: "008672"
+        description: We would take a pull request for this
+      - name: needs-preview
+        color: "fef2c0"
+        description: A component changed and nothing in preview/ exercises it
+      - name: upstream
+        color: "d876e3"
+        description: The fix belongs in go-mizu/docs or go-mizu/mizu
+      - name: duplicate
+        color: "cfd3d7"
+        description: Already covered by an issue named in the thread
+      - name: wontfix
+        color: "ffffff"
+        description: A decision, with the reasoning in the thread

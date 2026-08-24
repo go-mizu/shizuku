@@ -1,0 +1,50 @@
+name: Pull request
+
+# Labels a pull request from its title, the paths it touches, its size, and the
+# checklist item it says it finishes, and fails if the title is not in the
+# conventional-commit shape the project uses.
+#
+# This runs on pull_request_target rather than pull_request because a pull
+# request from a fork gets a read-only token under pull_request, and a
+# contributor's first pull request is exactly the one that needs labelling.
+#
+# pull_request_target hands a write token to a workflow that runs from the base
+# branch, so the rule that makes it safe is that nothing here executes code from
+# the pull request. This workflow never checks the pull request out at all: the
+# only thing on disk is the tool, from go-mizu/mizu. Adding a step that builds,
+# tests, or installs anything from the head would hand the repository to
+# whoever opened it, so do not.
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    name: Label
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the tool
+        uses: actions/checkout@v5
+        with:
+          repository: go-mizu/mizu
+          path: .milestonebot
+          persist-credentials: false
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.26"
+          cache-dependency-path: .milestonebot/tools/milestonebot/go.sum
+
+      - name: Label and check the title
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: go -C .milestonebot/tools/milestonebot run . label-pr -pr ${{ github.event.pull_request.number }} -strict

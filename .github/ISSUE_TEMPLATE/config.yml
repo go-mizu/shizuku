@@ -1,0 +1,18 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Question, or an idea that is not a proposal yet
+    url: https://github.com/go-mizu/mizu/discussions
+    about: Discussions is the right place to work out whether something is a problem before it becomes an issue.
+
+  - name: Something wrong on go-mizu.dev
+    url: https://github.com/go-mizu/docs/issues/new
+    about: The website is built from this system but is not this system, and it has its own repository.
+
+  - name: Something wrong in the toolkit itself
+    url: https://github.com/go-mizu/mizu/issues/new
+    about: The Go toolkit lives in go-mizu/mizu, along with the roadmap.
+
+  - name: A security vulnerability
+    url: https://github.com/go-mizu/shizuku/security/advisories/new
+    about: Report it privately here, not as an issue. We answer within three working days.

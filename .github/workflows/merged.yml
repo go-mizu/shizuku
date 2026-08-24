@@ -1,0 +1,74 @@
+name: Merged
+
+# When a pull request merges, tick the checklist item it finished and leave a
+# comment saying what landed and what is left.
+#
+# The checklist does not live here. Shizuku exists to serve go-mizu.dev, so its
+# work is on the site checklist: the issue in go-mizu/mizu carrying both
+# `tracking` and `milestone/site`. The roadmap is one list, and splitting it
+# across repositories would mean nobody could see the whole thing. So this
+# workflow reads the pull request here and writes the tracking issue there.
+#
+# That crossing is the one thing this workflow needs that the others do not:
+# GITHUB_TOKEN is scoped to this repository, so it cannot write to go-mizu/mizu.
+# The tool takes a second token for the tracking repository, TRACKING_TOKEN, so
+# each side gets only the access it needs: the workflow token reads the pull
+# request here, and a fine-grained token with issues:write on go-mizu/mizu
+# writes the tracking issue there.
+#
+# Without that secret the job says so and passes, because failing every merge
+# over a missing secret would be worse than a checklist that is a day behind.
+#
+# The pull_request_target note in pull-request.yml applies here too: nothing
+# from the pull request is checked out or executed.
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: merged-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  checklist:
+    name: Update the checklist
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    env:
+      TRACKING_TOKEN: ${{ secrets.TRACKING_TOKEN }}
+    steps:
+      - name: Say why nothing will happen
+        if: env.TRACKING_TOKEN == ''
+        run: |
+          echo "TRACKING_TOKEN is not set, so the site checklist in go-mizu/mizu"
+          echo "cannot be updated from here. Add a fine-grained token with"
+          echo "issues:write on go-mizu/mizu as the TRACKING_TOKEN secret."
+
+      - name: Check out the tool
+        if: env.TRACKING_TOKEN != ''
+        uses: actions/checkout@v5
+        with:
+          repository: go-mizu/mizu
+          path: .milestonebot
+          persist-credentials: false
+
+      - uses: actions/setup-go@v6
+        if: env.TRACKING_TOKEN != ''
+        with:
+          go-version: "1.26"
+          cache-dependency-path: .milestonebot/tools/milestonebot/go.sum
+
+      - name: Tick the item and comment
+        if: env.TRACKING_TOKEN != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRACKING_TOKEN: ${{ secrets.TRACKING_TOKEN }}
+        run: |
+          go -C .milestonebot/tools/milestonebot run . on-merge \
+            -pr ${{ github.event.pull_request.number }} \
+            -tracking-repo go-mizu/mizu

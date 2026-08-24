@@ -1,0 +1,43 @@
+name: Proposal
+description: A new component, variant, or token
+labels: ["type/feature", "status/needs-design"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A design system gets worse as it gets bigger, so the bar for adding to
+        it is high and the questions below are the ones that decide it.
+
+        A variant of something that exists is usually a better answer than a
+        new component, and no component at all is sometimes the best answer.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to build
+      description: The interface you need, not the component you think would build it. Say where it appears on the site.
+    validations:
+      required: true
+
+  - type: textarea
+    id: existing
+    attributes:
+      label: What you tried with what already exists
+      description: Which components you composed, and where that stopped working.
+    validations:
+      required: true
+
+  - type: textarea
+    id: shape
+    attributes:
+      label: The shape you have in mind
+      description: The markup and the class names, if you have got that far.
+      render: html
+
+  - type: textarea
+    id: cost
+    attributes:
+      label: What it costs
+      description: Bytes on every page that loads the sheet, a class name that has to keep working, a token other components would depend on, a state somebody has to keep accessible. Name it.
+    validations:
+      required: true

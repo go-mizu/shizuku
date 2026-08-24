@@ -46,7 +46,7 @@ Write CSS the way the existing files write it. Logical properties (`margin-block
 
 Comments explain why, not what. `padding-block: var(--sz-space-2)` does not need a comment. The reason the diagnostic block refuses to wrap does.
 
-Anything that scrolls gets `tabindex="0"` and a label. Anything interactive gets a visible `:focus-visible` ring from `--sz-focus`. Neither of these is negotiable and both are easy to forget.
+Anything that scrolls gets `tabindex="0"` and a label. Anything interactive gets a visible `:focus-visible` ring from `--sz-focus`. Neither of these is negotiable and both get forgotten constantly.
 
 ## Commits and pull requests
 
@@ -55,6 +55,18 @@ One concern per pull request. A colour pass and a new component are two pull req
 Commit messages say what changed and why in plain English. If a commit changes a contrast contract, the message says which one and what was wrong with the old value.
 
 Screenshots of both themes on any visual change. The preview page is the right thing to screenshot, because it shows the change in context with everything it sits next to.
+
+The pull request title is a conventional commit, like `feat(components): add the callout` or `fix(tokens): correct the contrast on the muted foreground`. The prefixes are `feat`, `fix`, `docs`, `perf`, `refactor`, `test`, `build`, `ci`, `chore`, `sec`, and `revert`, and an exclamation mark before the colon marks a breaking change, which here means a class name, a token name, or a markup contract. CI fails on a title it cannot read and the message says what to write instead.
+
+A bot applies the type, area, size, and milestone labels from the title, the paths, and the size. Do not add them by hand. If it gets one wrong, fix the label yourself and say so in the thread, because the tool never removes a label a person added. It is one program, [`tools/milestonebot`](https://github.com/go-mizu/mizu/blob/main/tools/milestonebot) in go-mizu/mizu, checked out by the workflows here rather than copied in, and the label set it reconciles against is `.github/labels.yml`.
+
+Shizuku exists to serve go-mizu.dev, so its planned work is on the site checklist rather than a roadmap of its own. That checklist is the issue in go-mizu/mizu carrying both [`tracking`](https://github.com/go-mizu/mizu/labels/tracking) and `milestone/site`. If a pull request finishes an item, name it in the description:
+
+```
+Checklist: site-11
+```
+
+The box is ticked there when this merges and a comment lands in that thread with what is left. Several items are comma separated, an identifier that does not exist fails the workflow on purpose, and most pull requests finish no checklist item and leave the line out.
 
 ## What gets declined
 
